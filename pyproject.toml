@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "vax"
-version = "0.0.0"
+version = "0.1.0"
 description = "Vaccinate your checks: challenge each guard with weakened samples of what it must catch, and find the ones that quietly stopped working."
 readme = "README.md"
 requires-python = ">=3.11"
