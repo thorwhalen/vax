@@ -1,0 +1,17 @@
+# vax
+
+> Vaccinate your checks: challenge each guard with weakened samples of what it must catch, and find the ones that quietly stopped working.
+
+## Pages in this subsection
+
+- [vax](vax.html.md): Vaccinate your checks.
+- [vax.base](vax.base.html.md): The core: a guard, its samples, and what a challenge finds.
+- [vax.checks](vax.checks.html.md): Ways to ask a guard that is a command or a Python function.
+- [vax.claude_hooks](vax.claude_hooks.html.md): Ways to ask a Claude Code hook: as a command, or as it is installed.
+- [vax.declare](vax.declare.html.md): Guards declared as data, in a TOML file.
+- [vax.process](vax.process.html.md): Running a guard’s command, and telling a refusal from a crash.
+- [vax.record](vax.record.html.md): When each guard was last seen working.
+
+## Optional
+
+- [Top-level llms.txt](../llms.txt): Complete documentation index.

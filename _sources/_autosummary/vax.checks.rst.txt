@@ -1,0 +1,14 @@
+vax.checks
+==========
+
+.. automodule:: vax.checks
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      as_argv
+      command_check
+      python_check
+   

@@ -1,0 +1,18 @@
+vax.declare
+===========
+
+.. automodule:: vax.declare
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      load
+   
+   .. rubric:: Exceptions
+
+   .. autosummary::
+   
+      DeclarationError
+   

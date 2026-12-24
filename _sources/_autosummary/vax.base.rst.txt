@@ -1,0 +1,28 @@
+vax.base
+========
+
+.. automodule:: vax.base
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      challenge
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      Answer
+      Guard
+      Report
+      Sample
+      Trial
+   
+   .. rubric:: Exceptions
+
+   .. autosummary::
+   
+      CouldNotAsk
+   

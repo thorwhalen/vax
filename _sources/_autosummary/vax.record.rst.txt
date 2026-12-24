@@ -1,0 +1,22 @@
+vax.record
+==========
+
+.. automodule:: vax.record
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      dflt_record
+      forget
+      record_reports
+      record_unreadable
+      recorded
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      JsonFolder
+   

@@ -1,0 +1,13 @@
+vax.claude\_hooks
+=================
+
+.. automodule:: vax.claude_hooks
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      claude_hook_check
+      installed_claude_hook_check
+   

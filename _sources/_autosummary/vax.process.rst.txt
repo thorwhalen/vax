@@ -1,0 +1,15 @@
+vax.process
+===========
+
+.. automodule:: vax.process
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      crash
+      pattern
+      run
+      said
+   

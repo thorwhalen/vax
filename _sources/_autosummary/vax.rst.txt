@@ -1,0 +1,50 @@
+﻿vax
+===
+
+.. automodule:: vax
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      challenge
+      claude_hook_check
+      command_check
+      forget
+      installed_claude_hook_check
+      load
+      python_check
+      record_reports
+      record_unreadable
+      recorded
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      Answer
+      Guard
+      Report
+      Sample
+      Trial
+   
+   .. rubric:: Exceptions
+
+   .. autosummary::
+   
+      CouldNotAsk
+      DeclarationError
+   
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   base
+   checks
+   claude_hooks
+   declare
+   process
+   record

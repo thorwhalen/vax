@@ -1,0 +1,24 @@
+# vax
+
+> Vaccinate your checks: challenge each guard with weakened samples of what it must catch, and find the ones that quietly stopped working.
+
+## Pages
+
+- [vax](index.html.md): Find the checks that quietly stopped working.
+- [API reference](api.html.md): | vax | Vaccinate your checks. |
+- [vax](_autosummary/vax.html.md): Vaccinate your checks.
+- [vax.base](_autosummary/vax.base.html.md): The core: a guard, its samples, and what a challenge finds.
+- [vax.checks](_autosummary/vax.checks.html.md): Ways to ask a guard that is a command or a Python function.
+- [vax.claude_hooks](_autosummary/vax.claude_hooks.html.md): Ways to ask a Claude Code hook: as a command, or as it is installed.
+- [vax.declare](_autosummary/vax.declare.html.md): Guards declared as data, in a TOML file.
+- [vax.process](_autosummary/vax.process.html.md): Running a guard’s command, and telling a refusal from a crash.
+- [vax.record](_autosummary/vax.record.html.md): When each guard was last seen working.
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-24 23:46 UTC from commit 4a8e48f on branch main, for vax 0.0...
+
+## Optional
+
+- [vax.md](vax.md): Complete documentation in a single file.
+
+## Build
+
+- [build_info.json](build_info.json): build provenance (commit, version, tool versions, whether the docs match the package)

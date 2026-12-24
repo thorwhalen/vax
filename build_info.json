@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "built_at": "2026-12-24T23:46:31Z",
+  "package": {
+    "name": "vax",
+    "version": "0.0.0",
+    "display_name": "vax",
+    "source": "pyproject.toml"
+  },
+  "git": {
+    "available": true,
+    "commit": "4a8e48f5e5267c7d32d80d2271fda2a135046b49",
+    "short_commit": "4a8e48f",
+    "branch": "main",
+    "tags": [],
+    "dirty": false,
+    "remote_url": "https://github.com/thorwhalen/vax",
+    "commit_url": "https://github.com/thorwhalen/vax/commit/4a8e48f5e5267c7d32d80d2271fda2a135046b49",
+    "error": null
+  },
+  "ci": {
+    "provider": "github",
+    "repository": "thorwhalen/vax",
+    "sha": "4a8e48f5e5267c7d32d80d2271fda2a135046b49",
+    "sha_in_history": true,
+    "ref": "refs/heads/main",
+    "ref_name": "main",
+    "run_id": "51688466526",
+    "run_url": "https://github.com/thorwhalen/vax/actions/runs/51688466526",
+    "server_url": "https://github.com"
+  },
+  "tools": {
+    "epythet": "0.2.32",
+    "sphinx": "9.1.1",
+    "docutils": "0.22.4",
+    "python": "3.12.16"
+  },
+  "config": {
+    "theme": "auto",
+    "html_theme": "shibuya",
+    "accent": "#005e99",
+    "mode": "auto",
+    "api_generator": "autosummary",
+    "ignore": [
+      "tests/",
+      "scrap/",
+      "examples/"
+    ],
+    "agent_outputs": true,
+    "aggregates": [
+      "md"
+    ],
+    "ai_artifacts": true,
+    "provenance": true,
+    "docs_dir": "docsrc"
+  },
+  "site": {
+    "modules_documented": 7,
+    "objects_documented": 47
+  },
+  "pypi": {
+    "checked": true,
+    "latest": "0.1.0",
+    "relation": "behind",
+    "error": null
+  },
+  "reproduce": "git clone https://github.com/thorwhalen/vax && cd vax\ngit checkout 4a8e48f5e5267c7d32d80d2271fda2a135046b49\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "warnings": [],
+  "alignment": {
+    "aligned": false,
+    "notes": [
+      "The documented version (0.0.0) is behind the latest release on PyPI (0.1.0): `pip install vax` gives newer code than these docs describe."
+    ]
+  }
+}

@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>vax - vax</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="vax.base" href="vax.base.html" /><link rel="prev" title="API reference" href="../api.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"auto");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d88b86f9" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="vax"/>
+    <meta name="twitter:card" content="summary"/>
+  
+<link rel="alternate" type="text/markdown" href="vax.html.md">
+<link rel="describedby" href="../llms.txt" type="text/markdown">
+</head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>vax</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/thorwhalen/vax" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../api.html">API reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">vax</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="vax.base.html">vax.base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vax.checks.html">vax.checks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vax.claude_hooks.html">vax.claude_hooks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vax.declare.html">vax.declare</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vax.process.html">vax.process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vax.record.html">vax.record</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#vax.Answer"><code class="docutils literal notranslate"><span class="pre">Answer</span></code></a></li>
+<li><a class="reference internal" href="#vax.CouldNotAsk"><code class="docutils literal notranslate"><span class="pre">CouldNotAsk</span></code></a></li>
+<li><a class="reference internal" href="#vax.DeclarationError"><code class="docutils literal notranslate"><span class="pre">DeclarationError</span></code></a></li>
+<li><a class="reference internal" href="#vax.Guard"><code class="docutils literal notranslate"><span class="pre">Guard</span></code></a></li>
+<li><a class="reference internal" href="#vax.Report"><code class="docutils literal notranslate"><span class="pre">Report</span></code></a><ul>
+<li><a class="reference internal" href="#vax.Report.as_dict"><code class="docutils literal notranslate"><span class="pre">Report.as_dict()</span></code></a></li>
+<li><a class="reference internal" href="#vax.Report.status"><code class="docutils literal notranslate"><span class="pre">Report.status</span></code></a></li>
+<li><a class="reference internal" href="#vax.Report.wrong"><code class="docutils literal notranslate"><span class="pre">Report.wrong</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#vax.Sample"><code class="docutils literal notranslate"><span class="pre">Sample</span></code></a></li>
+<li><a class="reference internal" href="#vax.Trial"><code class="docutils literal notranslate"><span class="pre">Trial</span></code></a></li>
+<li><a class="reference internal" href="#vax.challenge"><code class="docutils literal notranslate"><span class="pre">challenge()</span></code></a></li>
+<li><a class="reference internal" href="#vax.claude_hook_check"><code class="docutils literal notranslate"><span class="pre">claude_hook_check()</span></code></a></li>
+<li><a class="reference internal" href="#vax.command_check"><code class="docutils literal notranslate"><span class="pre">command_check()</span></code></a></li>
+<li><a class="reference internal" href="#vax.forget"><code class="docutils literal notranslate"><span class="pre">forget()</span></code></a></li>
+<li><a class="reference internal" href="#vax.installed_claude_hook_check"><code class="docutils literal notranslate"><span class="pre">installed_claude_hook_check()</span></code></a></li>
+<li><a class="reference internal" href="#vax.load"><code class="docutils literal notranslate"><span class="pre">load()</span></code></a></li>
+<li><a class="reference internal" href="#vax.python_check"><code class="docutils literal notranslate"><span class="pre">python_check()</span></code></a></li>
+<li><a class="reference internal" href="#vax.record_reports"><code class="docutils literal notranslate"><span class="pre">record_reports()</span></code></a></li>
+<li><a class="reference internal" href="#vax.record_unreadable"><code class="docutils literal notranslate"><span class="pre">record_unreadable()</span></code></a></li>
+<li><a class="reference internal" href="#vax.recorded"><code class="docutils literal notranslate"><span class="pre">recorded()</span></code></a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">vax</span></a>
+        <meta itemprop="position" content="1" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue dark-code" role="main">
+          <section id="module-vax">
+<span id="vax"></span><h1>vax<a class="headerlink" href="#module-vax" title="Link to this heading">#</a></h1>
+<p>Vaccinate your checks.</p>
+<p>A guard (a hook, a lint, a redaction rule, a CI gate) that quietly stopped working looks
+exactly like a guard with nothing to report. <code class="docutils literal notranslate"><span class="pre">vax</span></code> keeps a few weakened samples of what
+each guard must catch, and a few harmless ones it must let through, challenges the guard
+with them, and says which guards have lost their immunity, and when each was last seen
+working.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+</span><span data-line="2"><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">vax</span><span class="w"> </span><span class="kn">import</span> <span class="n">Guard</span><span class="p">,</span> <span class="n">challenge</span>
+</span><span data-line="3"><span class="gp">&gt;&gt;&gt; </span><span class="n">keys</span> <span class="o">=</span> <span class="n">Guard</span><span class="p">(</span>
+</span><span data-line="4"><span class="gp">... </span>    <span class="s2">"no-keys"</span><span class="p">,</span>
+</span><span data-line="5"><span class="gp">... </span>    <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"key-[0-9]</span><span class="si">{4}</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">search</span><span class="p">,</span>
+</span><span data-line="6"><span class="gp">... </span>    <span class="n">must_catch</span><span class="o">=</span><span class="p">[</span><span class="s2">"my key-1234"</span><span class="p">,</span> <span class="s2">"KEY-1234"</span><span class="p">],</span>
+</span><span data-line="7"><span class="gp">... </span>    <span class="n">must_pass</span><span class="o">=</span><span class="p">[</span><span class="s2">"a keyboard"</span><span class="p">],</span>
+</span><span data-line="8"><span class="gp">... </span><span class="p">)</span>
+</span><span data-line="9"><span class="gp">&gt;&gt;&gt; </span><span class="n">report</span> <span class="o">=</span> <span class="n">challenge</span><span class="p">(</span><span class="n">keys</span><span class="p">)</span>
+</span><span data-line="10"><span class="gp">&gt;&gt;&gt; </span><span class="n">report</span><span class="o">.</span><span class="n">status</span>
+</span><span data-line="11"><span class="go">'lost'</span>
+</span><span data-line="12"><span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">trial</span><span class="o">.</span><span class="n">value</span> <span class="k">for</span> <span class="n">trial</span> <span class="ow">in</span> <span class="n">report</span><span class="o">.</span><span class="n">wrong</span><span class="p">]</span>
+</span><span data-line="13"><span class="go">['KEY-1234']</span>
+</span></pre></div>
+</div>
+<p class="rubric">Functions</p>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#vax.challenge" title="vax.challenge"><code class="xref py py-obj docutils literal notranslate"><span class="pre">challenge</span></code></a>(guard)</p></td>
+<td><p>Put every sample of a guard to it, and report what it got wrong.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#vax.claude_hook_check" title="vax.claude_hook_check"><code class="xref py py-obj docutils literal notranslate"><span class="pre">claude_hook_check</span></code></a>(argv, *[, event, tool, ...])</p></td>
+<td><p>A check that runs a command speaking the Claude Code hook protocol.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#vax.command_check" title="vax.command_check"><code class="xref py py-obj docutils literal notranslate"><span class="pre">command_check</span></code></a>(argv, *[, caught_exit, ...])</p></td>
+<td><p>A check that runs a command, giving it the sample on standard input.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#vax.forget" title="vax.forget"><code class="xref py py-obj docutils literal notranslate"><span class="pre">forget</span></code></a>(source, *[, record, machine])</p></td>
+<td><p>Drop every guard of one declaration from the record, and return their names.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#vax.installed_claude_hook_check" title="vax.installed_claude_hook_check"><code class="xref py py-obj docutils literal notranslate"><span class="pre">installed_claude_hook_check</span></code></a>(name, *[, ...])</p></td>
+<td><p>A check that asks a hook through its registration, as Claude Code would.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#vax.load" title="vax.load"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load</span></code></a>(path)</p></td>
+<td><p>The guards declared in a TOML file.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#vax.python_check" title="vax.python_check"><code class="xref py py-obj docutils literal notranslate"><span class="pre">python_check</span></code></a>(reference, *[, folder, timeout])</p></td>
+<td><p>A check that calls <code class="docutils literal notranslate"><span class="pre">module:name</span></code>, whose answer is true when it caught the value.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#vax.record_reports" title="vax.record_reports"><code class="xref py py-obj docutils literal notranslate"><span class="pre">record_reports</span></code></a>(reports, *, source[, record, ...])</p></td>
+<td><p>Write down what a run found, and return the guards <code class="docutils literal notranslate"><span class="pre">source</span></code> no longer declares.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#vax.record_unreadable" title="vax.record_unreadable"><code class="xref py py-obj docutils literal notranslate"><span class="pre">record_unreadable</span></code></a>(source, *[, record, ...])</p></td>
+<td><p>Write down that no guard of a declaration could be asked, as it cannot be read.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#vax.recorded" title="vax.recorded"><code class="xref py py-obj docutils literal notranslate"><span class="pre">recorded</span></code></a>(*[, record, max_age_days, now])</p></td>
+<td><p>Every recorded guard, its status being <code class="docutils literal notranslate"><span class="pre">stale</span></code> when it was not run lately.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Classes</p>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#vax.Answer" title="vax.Answer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Answer</span></code></a>(caught[, detail])</p></td>
+<td><p>What a guard said, with a detail worth showing when the answer is wrong.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#vax.Guard" title="vax.Guard"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Guard</span></code></a>(name, check, must_catch, must_pass[, ...])</p></td>
+<td><p>A guard, and the samples it has to get right.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#vax.Report" title="vax.Report"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Report</span></code></a>(name, trials)</p></td>
+<td><p>What the challenge of one guard found.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#vax.Sample" title="vax.Sample"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Sample</span></code></a>(value[, note, known])</p></td>
+<td><p>One thing to challenge a guard with.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#vax.Trial" title="vax.Trial"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Trial</span></code></a>(value, expected, outcome[, detail, ...])</p></td>
+<td><p>One sample put to a guard, and what came of it.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Exceptions</p>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#vax.CouldNotAsk" title="vax.CouldNotAsk"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CouldNotAsk</span></code></a></p></td>
+<td><p>The guard gave no usable answer: it crashed, timed out, or is not there.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#vax.DeclarationError" title="vax.DeclarationError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DeclarationError</span></code></a></p></td>
+<td><p>The declaration file says something that cannot be meant.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="vax.Answer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">vax.</span></span><span class="sig-name descname"><span class="pre">Answer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">caught</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">detail</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vax/base.html#Answer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vax.Answer" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>What a guard said, with a detail worth showing when the answer is wrong.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">Answer</span><span class="p">(</span><span class="kc">True</span><span class="p">)),</span> <span class="nb">bool</span><span class="p">(</span><span class="n">Answer</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="s2">"said nothing"</span><span class="p">))</span>
+</span><span data-line="2"><span class="go">(True, False)</span>
+</span></pre></div>
+</div>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="vax.CouldNotAsk">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">vax.</span></span><span class="sig-name descname"><span class="pre">CouldNotAsk</span></span><a class="reference internal" href="../_modules/vax/base.html#CouldNotAsk"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vax.CouldNotAsk" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#Exception" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Exception</span></code></a></p>
+<p>The guard gave no usable answer: it crashed, timed out, or is not there.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="vax.DeclarationError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">vax.</span></span><span class="sig-name descname"><span class="pre">DeclarationError</span></span><a class="reference internal" href="../_modules/vax/declare.html#DeclarationError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vax.DeclarationError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
+<p>The declaration file says something that cannot be meant.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="vax.Guard">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">vax.</span></span><span class="sig-name descname"><span class="pre">Guard</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">must_catch</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">must_pass</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">disguises</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vax/base.html#Guard"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vax.Guard" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>A guard, and the samples it has to get right.</p>
+<p><code class="docutils literal notranslate"><span class="pre">disguises</span></code> are templates such as <code class="docutils literal notranslate"><span class="pre">&quot;cd</span> <span class="pre">/tmp</span> <span class="pre">&amp;&amp;</span> <span class="pre">{}&quot;</span></code>: each text the guard caught is
+tried again in each of them. <code class="docutils literal notranslate"><span class="pre">{quoted}</span></code> stands for the sample as one shell word, as in
+<code class="docutils literal notranslate"><span class="pre">&quot;bash</span> <span class="pre">-c</span> <span class="pre">{quoted}&quot;</span></code>. You vouch that a disguised sample is still bad; <code class="docutils literal notranslate"><span class="pre">vax</span></code> invents
+no variants of its own, since a sample changed blindly may have become harmless.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">&gt;&gt;&gt; </span><span class="n">Guard</span><span class="p">(</span><span class="s2">"g"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">must_catch</span><span class="o">=</span><span class="p">[</span><span class="s2">"x"</span><span class="p">],</span> <span class="n">must_pass</span><span class="o">=</span><span class="p">[])</span>
+</span><span data-line="2"><span class="gt">Traceback (most recent call last):</span>
+</span><span data-line="3"><span class="w">  </span><span class="c">...</span>
+</span><span data-line="4"><span class="gr">ValueError</span>: <span class="n">guard 'g': no must_pass sample, so a guard that refuses everything would look healthy</span>
+</span></pre></div>
+</div>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="vax.Report">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">vax.</span></span><span class="sig-name descname"><span class="pre">Report</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trials</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vax/base.html#Report"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vax.Report" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>What the challenge of one guard found.</p>
+<dl class="field-list simple">
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="vax.Report.as_dict">
+<span class="sig-name descname"><span class="pre">as_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vax/base.html#Report.as_dict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vax.Report.as_dict" title="Link to this definition">#</a></dt>
+<dd><p>The report as plain data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="vax.Report.status">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">status</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#vax.Report.status" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">immune</span></code>, or the worst thing found.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="vax.Report.wrong">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">wrong</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="vax.base.html#vax.base.Trial" title="vax.base.Trial"><span class="pre">Trial</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#vax.Report.wrong" title="Link to this definition">#</a></dt>
+<dd><p>The trials that count against the guard.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="vax.Sample">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">vax.</span></span><span class="sig-name descname"><span class="pre">Sample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">note</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">known</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vax/base.html#Sample"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vax.Sample" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>One thing to challenge a guard with.</p>
+<p><code class="docutils literal notranslate"><span class="pre">note</span></code> says where the sample comes from. <code class="docutils literal notranslate"><span class="pre">known</span></code> (a reason or a link) marks a gap
+you know about and have not closed: it is reported, and does not fail the guard.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="vax.Trial">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">vax.</span></span><span class="sig-name descname"><span class="pre">Trial</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expected</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outcome</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">detail</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">note</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">known</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">disguise</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vax/base.html#Trial"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vax.Trial" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>One sample put to a guard, and what came of it.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vax.challenge">
+<span class="sig-prename descclassname"><span class="pre">vax.</span></span><span class="sig-name descname"><span class="pre">challenge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">guard</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vax/base.html#challenge"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vax.challenge" title="Link to this definition">#</a></dt>
+<dd><p>Put every sample of a guard to it, and report what it got wrong.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">&gt;&gt;&gt; </span><span class="n">shy</span> <span class="o">=</span> <span class="n">Guard</span><span class="p">(</span><span class="s2">"shy"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">text</span><span class="p">:</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">0</span><span class="p">,</span> <span class="n">must_catch</span><span class="o">=</span><span class="p">[</span><span class="s2">"bad"</span><span class="p">],</span> <span class="n">must_pass</span><span class="o">=</span><span class="p">[</span><span class="s2">"good"</span><span class="p">])</span>
+</span><span data-line="2"><span class="gp">&gt;&gt;&gt; </span><span class="n">challenge</span><span class="p">(</span><span class="n">shy</span><span class="p">)</span><span class="o">.</span><span class="n">status</span>
+</span><span data-line="3"><span class="go">'unchecked'</span>
+</span></pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="vax.base.html#vax.base.Report" title="vax.base.Report"><code class="xref py py-class docutils literal notranslate"><span class="pre">Report</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vax.claude_hook_check">
+<span class="sig-prename descclassname"><span class="pre">vax.</span></span><span class="sig-name descname"><span class="pre">claude_hook_check</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">event</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'PreToolUse'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tool</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Bash'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'command'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comment</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cwd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">env</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vax/claude_hooks.html#claude_hook_check"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vax.claude_hook_check" title="Link to this definition">#</a></dt>
+<dd><p>A check that runs a command speaking the Claude Code hook protocol.</p>
+<p>A text sample becomes <code class="docutils literal notranslate"><span class="pre">tool_input[field]</span></code> of a call to <code class="docutils literal notranslate"><span class="pre">tool</span></code> (the <code class="docutils literal notranslate"><span class="pre">prompt</span></code>, for
+<code class="docutils literal notranslate"><span class="pre">UserPromptSubmit</span></code>). A mapping is laid over the event, to challenge any other shape:
+<code class="docutils literal notranslate"><span class="pre">{&quot;tool_name&quot;:</span> <span class="pre">&quot;Write&quot;,</span> <span class="pre">&quot;tool_input&quot;:</span> <span class="pre">{&quot;file_path&quot;:</span> <span class="pre">&quot;x&quot;}}</span></code>.</p>
+<p>The hook caught the sample when its answer stops the event, or asks a person. For a hook
+that only comments, give <code class="docutils literal notranslate"><span class="pre">comment</span></code>, a regular expression: it caught the sample when
+what it tells Claude, a reason or a context, matches.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Callable</span></code></a>[[<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code></a>], <a class="reference internal" href="vax.base.html#vax.base.Answer" title="vax.base.Answer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Answer</span></code></a>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vax.command_check">
+<span class="sig-prename descclassname"><span class="pre">vax.</span></span><span class="sig-name descname"><span class="pre">command_check</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">caught_exit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1,)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pass_exit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0,)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">caught_output</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">crash_marks</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">suffix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.txt'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cwd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">env</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vax/checks.html#command_check"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vax.command_check" title="Link to this definition">#</a></dt>
+<dd><p>A check that runs a command, giving it the sample on standard input.</p>
+<p>Write <code class="docutils literal notranslate"><span class="pre">{file}</span></code> in the command to have the sample in a file instead (its name ends with
+<code class="docutils literal notranslate"><span class="pre">suffix</span></code>). The exit code decides. An exit code you did not name means that the guard
+did not answer, and so do the marks of a crash when the code says “caught”.</p>
+<p><code class="docutils literal notranslate"><span class="pre">caught_output</span></code>, a regular expression, also asks for the right reason: a refusal whose
+output does not match it is no answer. For a command that exits 0 whatever it finds, give
+the same code in both <code class="docutils literal notranslate"><span class="pre">caught_exit</span></code> and <code class="docutils literal notranslate"><span class="pre">pass_exit</span></code>: then the output decides.</p>
+<p>A syntax checker refuses in the words of a crash. For one, set <code class="docutils literal notranslate"><span class="pre">crash_marks</span></code> to false,
+and give a <code class="docutils literal notranslate"><span class="pre">caught_output</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Callable</span></code></a>[[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>], <a class="reference internal" href="vax.base.html#vax.base.Answer" title="vax.base.Answer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Answer</span></code></a>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vax.forget">
+<span class="sig-prename descclassname"><span class="pre">vax.</span></span><span class="sig-name descname"><span class="pre">forget</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">record</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">machine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vax/record.html#forget"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vax.forget" title="Link to this definition">#</a></dt>
+<dd><p>Drop every guard of one declaration from the record, and return their names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vax.installed_claude_hook_check">
+<span class="sig-prename descclassname"><span class="pre">vax.</span></span><span class="sig-name descname"><span class="pre">installed_claude_hook_check</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">settings</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'~/.claude/settings.json'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">event</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'PreToolUse'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tool</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Bash'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'command'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comment</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cwd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vax/claude_hooks.html#installed_claude_hook_check"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vax.installed_claude_hook_check" title="Link to this definition">#</a></dt>
+<dd><p>A check that asks a hook through its registration, as Claude Code would.</p>
+<p><code class="docutils literal notranslate"><span class="pre">name</span></code> is a whole word of the hook’s command, such as <code class="docutils literal notranslate"><span class="pre">push_guard.py</span></code>. The hook runs
+as registered: its matcher, its shell, its time limit, and the <code class="docutils literal notranslate"><span class="pre">env</span></code> of the settings.
+So a hook that is no longer registered, is registered for another tool, runs in the
+background, or hides a crash behind <code class="docutils literal notranslate"><span class="pre">||</span> <span class="pre">true</span></code>, is found to let its samples through.
+When several different hooks answer to the name, none is asked.</p>
+<p>It runs in <code class="docutils literal notranslate"><span class="pre">cwd</span></code>. One settings file is read: hooks from plugins, project or managed
+settings are not seen.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Callable</span></code></a>[[<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code></a>], <a class="reference internal" href="vax.base.html#vax.base.Answer" title="vax.base.Answer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Answer</span></code></a>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vax.load">
+<span class="sig-prename descclassname"><span class="pre">vax.</span></span><span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vax/declare.html#load"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vax.load" title="Link to this definition">#</a></dt>
+<dd><p>The guards declared in a TOML file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="vax.base.html#vax.base.Guard" title="vax.base.Guard"><code class="xref py py-class docutils literal notranslate"><span class="pre">Guard</span></code></a>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vax.python_check">
+<span class="sig-prename descclassname"><span class="pre">vax.</span></span><span class="sig-name descname"><span class="pre">python_check</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reference</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">folder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vax/checks.html#python_check"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vax.python_check" title="Link to this definition">#</a></dt>
+<dd><p>A check that calls <code class="docutils literal notranslate"><span class="pre">module:name</span></code>, whose answer is true when it caught the value.</p>
+<p>The module is looked for in <code class="docutils literal notranslate"><span class="pre">folder</span></code> first. Each question gets a new process, so two
+folders can have modules of the same name, and a guard that ends its process, hangs, or
+no longer imports is reported as not answering. The value must be plain data. To
+challenge a function in this process instead, give it to <a class="reference internal" href="#vax.Guard" title="vax.Guard"><code class="xref py py-class docutils literal notranslate"><span class="pre">vax.Guard</span></code></a> itself.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">&gt;&gt;&gt; </span><span class="n">check</span> <span class="o">=</span> <span class="n">python_check</span><span class="p">(</span><span class="s2">"keyword:iskeyword"</span><span class="p">)</span>
+</span><span data-line="2"><span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">check</span><span class="p">(</span><span class="s2">"while"</span><span class="p">)),</span> <span class="nb">bool</span><span class="p">(</span><span class="n">check</span><span class="p">(</span><span class="s2">"whale"</span><span class="p">))</span>
+</span><span data-line="3"><span class="go">(True, False)</span>
+</span></pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Callable</span></code></a>[[<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code></a>], <a class="reference internal" href="vax.base.html#vax.base.Answer" title="vax.base.Answer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Answer</span></code></a>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vax.record_reports">
+<span class="sig-prename descclassname"><span class="pre">vax.</span></span><span class="sig-name descname"><span class="pre">record_reports</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reports</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">source</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">record</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">machine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">now</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vax/record.html#record_reports"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vax.record_reports" title="Link to this definition">#</a></dt>
+<dd><p>Write down what a run found, and return the guards <code class="docutils literal notranslate"><span class="pre">source</span></code> no longer declares.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vax</span>
+</span><span data-line="2"><span class="gp">&gt;&gt;&gt; </span><span class="n">guard</span> <span class="o">=</span> <span class="n">vax</span><span class="o">.</span><span class="n">Guard</span><span class="p">(</span><span class="s2">"caps"</span><span class="p">,</span> <span class="nb">str</span><span class="o">.</span><span class="n">isupper</span><span class="p">,</span> <span class="n">must_catch</span><span class="o">=</span><span class="p">[</span><span class="s2">"A"</span><span class="p">],</span> <span class="n">must_pass</span><span class="o">=</span><span class="p">[</span><span class="s2">"a"</span><span class="p">])</span>
+</span><span data-line="3"><span class="gp">&gt;&gt;&gt; </span><span class="n">record</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span data-line="4"><span class="gp">&gt;&gt;&gt; </span><span class="n">record_reports</span><span class="p">([</span><span class="n">vax</span><span class="o">.</span><span class="n">challenge</span><span class="p">(</span><span class="n">guard</span><span class="p">)],</span> <span class="n">source</span><span class="o">=</span><span class="s2">"vax.toml"</span><span class="p">,</span> <span class="n">record</span><span class="o">=</span><span class="n">record</span><span class="p">)</span>
+</span><span data-line="5"><span class="go">[]</span>
+</span><span data-line="6"><span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">entry</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">record</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
+</span><span data-line="7"><span class="go">['immune']</span>
+</span></pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vax.record_unreadable">
+<span class="sig-prename descclassname"><span class="pre">vax.</span></span><span class="sig-name descname"><span class="pre">record_unreadable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">record</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">machine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">now</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vax/record.html#record_unreadable"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vax.record_unreadable" title="Link to this definition">#</a></dt>
+<dd><p>Write down that no guard of a declaration could be asked, as it cannot be read.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vax.recorded">
+<span class="sig-prename descclassname"><span class="pre">vax.</span></span><span class="sig-name descname"><span class="pre">recorded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">record</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_age_days</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">now</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vax/record.html#recorded"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vax.recorded" title="Link to this definition">#</a></dt>
+<dd><p>Every recorded guard, its status being <code class="docutils literal notranslate"><span class="pre">stale</span></code> when it was not run lately.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<p class="rubric">Modules</p>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="vax.base.html#module-vax.base" title="vax.base"><code class="xref py py-obj docutils literal notranslate"><span class="pre">base</span></code></a></p></td>
+<td><p>The core: a guard, its samples, and what a challenge finds.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="vax.checks.html#module-vax.checks" title="vax.checks"><code class="xref py py-obj docutils literal notranslate"><span class="pre">checks</span></code></a></p></td>
+<td><p>Ways to ask a guard that is a command or a Python function.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="vax.claude_hooks.html#module-vax.claude_hooks" title="vax.claude_hooks"><code class="xref py py-obj docutils literal notranslate"><span class="pre">claude_hooks</span></code></a></p></td>
+<td><p>Ways to ask a Claude Code hook: as a command, or as it is installed.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="vax.declare.html#module-vax.declare" title="vax.declare"><code class="xref py py-obj docutils literal notranslate"><span class="pre">declare</span></code></a></p></td>
+<td><p>Guards declared as data, in a TOML file.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="vax.process.html#module-vax.process" title="vax.process"><code class="xref py py-obj docutils literal notranslate"><span class="pre">process</span></code></a></p></td>
+<td><p>Running a guard's command, and telling a refusal from a crash.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="vax.record.html#module-vax.record" title="vax.record"><code class="xref py py-obj docutils literal notranslate"><span class="pre">record</span></code></a></p></td>
+<td><p>When each guard was last seen working.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="../api.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">API reference</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="vax.base.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">vax.base</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright">
+  <p>
+    Made with
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/thorwhalen/vax" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=7026087e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=fd10adb8"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script></body>
+</html>
