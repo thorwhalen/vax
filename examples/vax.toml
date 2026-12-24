@@ -1,0 +1,25 @@
+# Three small guards, one of which has quietly stopped working. From this folder:
+#
+#     vax run vax.toml --no-record
+
+# A guard that works: grep finds the key, whatever is around it.
+[guards.no-key-in-notes]
+command = ["grep", "-iE", "key-[0-9]{4}"]
+caught_exit = [0]  # grep exits 0 when it finds something
+pass_exit = [1]
+disguises = ["see below\n{}\nthanks", "\"{}\""]
+must_catch = ["key-1234", { value = "KEY-1234", note = "upper case" }]
+must_pass = ["a keyboard", "key-ring"]
+
+# A guard that lost its immunity: it knows one way to write a date, and people use another.
+[guards.no-dates]
+python = "guards:holds_a_date"
+must_catch = ["due 2031-04-05", { value = "due 5 April 2031", note = "the month in letters" }]
+must_pass = ["room 2031", "pages 4-5"]
+
+# A guard that was moved: its script is not there any more. Python then exits 2, which
+# is also how a hook says "blocked", so a hasty check would take it for a very strict guard.
+[guards.no-force-push]
+claude_hook = ["python3", "moved_away.py"]
+must_catch = ["git push --force origin main"]
+must_pass = ["git push origin main"]
